@@ -1,0 +1,564 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aoi Roy — Blue Verse Fan Corner</title>
+  <!-- Load Tailwind CSS for responsive layout and modern UI controls -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Smooth hover animation for the previewed custom button */
+    #preview-button {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.25s ease;
+    }
+    #preview-button:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.08);
+    }
+    #preview-button:active {
+      transform: translateY(0) scale(0.98);
+    }
+    /* Clean custom color picker styling */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      background: transparent;
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 via-purple-700 to-rose-500 border border-rose-500/60 flex items-center justify-center shadow-lg shadow-purple-900/40">
+          <span class="text-lg">🎸</span>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Aoi Roy — Blue Verse Fan Corner</h1>
+          <p class="text-xs text-slate-400">2D Singer • Digital Artist • APEX RIZZ BOYZ</p>
+        </div>
+      </div>
+
+      <!-- Preset Quick-Apply Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-slate-400 hidden sm:inline">Vibes:</span>
+        <button type="button" onclick="applyPreset('aoiSignature')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-purple-950/80 text-purple-200 border border-purple-500/40 hover:bg-purple-900/80 transition cursor-pointer">
+          2D Aoi Signature
+        </button>
+        <button type="button" onclick="applyPreset('cozyBlueVerse')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-sky-950/80 text-sky-200 border border-sky-400/40 hover:bg-sky-900/80 transition cursor-pointer">
+          ☁️ Cozy Blue Verse
+        </button>
+        <button type="button" onclick="applyPreset('memeViolet')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-fuchsia-950/80 text-fuchsia-200 border border-fuchsia-500/40 hover:bg-fuchsia-900/80 transition cursor-pointer">
+          Violet Meme OC
+        </button>
+        <button type="button" onclick="applyPreset('apexGold')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-amber-950/80 text-amber-200 border border-amber-500/40 hover:bg-amber-900/80 transition cursor-pointer">
+          APEX RIZZ BOYZ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left Column: Live Creator Card & Fan Song Request Box (7 cols on desktop) -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+      
+      <!-- Stage Container -->
+      <div id="preview-stage" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-8 transition-colors duration-300 shadow-2xl relative overflow-hidden">
+        
+        <!-- Top Stage Controls: Dark/Cozy Light Background Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <span id="stage-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Welcome to the Blue Verse
+          </span>
+
+          <!-- Theme Switcher Buttons -->
+          <div id="theme-toggle-group" class="inline-flex rounded-xl p-1 bg-slate-800 border border-slate-700">
+            <button type="button" id="btn-dark-mode" onclick="setPreviewTheme('dark')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 text-white shadow transition cursor-pointer">
+              🌙 Night Stage
+            </button>
+            <button type="button" id="btn-light-mode" onclick="setPreviewTheme('light')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+              ☁️ Cozy Light
+            </button>
+          </div>
+        </div>
+
+        <!-- Creator Profile Card -->
+        <div id="creator-card" class="max-w-md mx-auto rounded-2xl border border-slate-800 bg-slate-950/90 p-6 sm:p-7 text-center shadow-xl transition-colors duration-300">
+          <!-- Avatar & Status -->
+          <div class="relative w-20 h-20 mx-auto mb-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-slate-900 via-purple-700 to-rose-500 p-0.5 shadow-lg">
+              <div id="avatar-inner" class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-3xl select-none">
+                🎤
+              </div>
+            </div>
+            <span title="2D Singer & Digital Artist" class="absolute -bottom-1 -right-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-rose-600 text-white border-2 border-slate-950">
+              2D OC
+            </span>
+          </div>
+
+          <!-- Creator Bio -->
+          <h2 id="card-title" class="text-xl font-extrabold text-white tracking-tight">Aoi Roy</h2>
+          <p id="card-handle" class="text-xs font-medium text-purple-400 mt-0.5">@AoiTheRoy • @aoiroy_extreme</p>
+          <p id="card-bio" class="text-sm text-slate-300 mt-3 leading-relaxed">
+            2D singer, digital artist &amp; creator of <span class="font-semibold text-rose-400">APEX RIZZ BOYZ</span>. Crafting heartfelt covers, handmade art &amp; lyric edits.
+          </p>
+
+          <!-- Clickable Social Links Row -->
+          <div class="flex flex-wrap justify-center gap-2 mt-4 mb-5">
+            <a id="pill-yt" href="https://www.youtube.com/@AoiTheRoy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-200 border border-slate-800 hover:border-rose-500/60 hover:text-rose-300 transition">▶ YouTube</a>
+            <a id="pill-x" href="https://x.com/aoiroy_extreme" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-200 border border-slate-800 hover:border-sky-500/60 hover:text-sky-300 transition">𝕏 X</a>
+            <a id="pill-art" href="https://artistree.io" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-200 border border-slate-800 hover:border-purple-500/60 hover:text-purple-300 transition">🎨 Artistree</a>
+          </div>
+
+          <!-- Latest Cover & Blue Verse Spotlight Mini-Card -->
+          <div id="spotlight-box" class="rounded-xl bg-slate-900/90 border border-slate-800/90 p-3.5 mb-5 text-left transition-colors duration-300">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                <span>🎶</span> Latest Cover &amp; Lore Spotlight
+              </span>
+              <span id="spotlight-tag" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-500/30">
+                Blue Verse
+              </span>
+            </div>
+            <p id="spotlight-title" class="text-xs font-bold text-white">Heartfelt Vocals &amp; APEX RIZZ BOYZ Stories</p>
+            <p id="spotlight-desc" class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+              New song covers, original character art, and lyric edits brewing—drop a song request below!
+            </p>
+          </div>
+
+          <!-- Divider -->
+          <div id="card-divider" class="h-px w-full bg-slate-800/90 mb-5"></div>
+
+          <!-- THE LIVE CUSTOM KO-FI BUTTON -->
+          <div class="flex justify-center">
+            <a id="preview-button" href="https://ko-fi.com/aoiroy" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #1a1a2e, #6a0dad); color: #ffffff; font-family: sans-serif; font-weight: bold; text-decoration: none; border-radius: 30px; border: 2px solid #ff2a5f; box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);">
+              ☕ Support Aoi Roy on Ko-fi
+            </a>
+          </div>
+
+          <p id="card-hint" class="text-[11px] text-slate-400 mt-4">
+            Made with love for the Blue Verse • Every coffee keeps the songs &amp; art coming ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Cute Interactive Song Request Fan Box -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-950/80 border border-sky-500/40 flex items-center justify-center text-base">
+              💌
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">Request a Song for Aoi</h3>
+              <p class="text-xs text-slate-400">Suggest a cover idea for the next Blue Verse recording</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-rose-950/70 text-rose-200 border border-rose-500/30">
+            Fan Corner
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Song Title Input -->
+          <div>
+            <label for="req-song-title" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Song Title &amp; Original Artist
+            </label>
+            <input id="req-song-title" type="text" placeholder="e.g., Idol - YOASOBI or a favorite anime OP..." oninput="updateRequestPreview()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
+          </div>
+
+          <!-- Vibe Tag Pills -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              Pick a Vibe
+            </span>
+            <div id="vibe-tags" class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectVibe(this, 'Heartfelt Cover')" class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-sm transition cursor-pointer">
+                💖 Heartfelt Cover
+              </button>
+              <button type="button" onclick="selectVibe(this, 'Anime / J-Pop')" class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-600 transition cursor-pointer">
+                🌸 Anime / J-Pop
+              </button>
+              <button type="button" onclick="selectVibe(this, 'Acoustic / Chill')" class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-600 transition cursor-pointer">
+                ☁️ Acoustic / Chill
+              </button>
+              <button type="button" onclick="selectVibe(this, 'APEX RIZZ BOYZ Vibe')" class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-600 transition cursor-pointer">
+                🔥 APEX RIZZ BOYZ Vibe
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="req-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Optional Note for Aoi
+            </label>
+            <input id="req-note" type="text" placeholder="Would love to hear your vocals on the chorus!" oninput="updateRequestPreview()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
+          </div>
+
+          <!-- Formatted Request Preview -->
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Your Formatted Request</span>
+            <p id="req-preview-text" class="text-xs text-sky-200 leading-relaxed font-medium">
+              🎵 Song Request for @aoiroy_extreme: [Your Song] • Vibe: Heartfelt Cover #BlueVerse
+            </p>
+          </div>
+
+          <!-- Action Buttons: Copy Request or Post on X -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="copySongRequest()" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-sky-600 hover:from-purple-500 hover:to-sky-500 text-white shadow-lg shadow-purple-950/40 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span id="req-copy-icon">📋</span>
+              <span id="req-copy-text">Copy Request</span>
+            </button>
+            <a id="req-tweet-link" href="https://x.com/intent/tweet?text=Song%20Request%20for%20%40aoiroy_extreme" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-950 hover:bg-slate-800 text-slate-100 border border-slate-700 transition flex items-center justify-center gap-2">
+              <span>𝕏</span>
+              <span>Send on X</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive Theme & Button Customizer (5 cols on desktop) -->
+    <aside class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-xl flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-base font-bold text-white">Play With Button Colors</h2>
+          <p class="text-xs text-slate-400">Customize the look &amp; test how the card feels</p>
+        </div>
+        <button type="button" onclick="applyPreset('aoiSignature')" class="text-xs font-medium text-purple-400 hover:text-purple-300 underline underline-offset-4 cursor-pointer">
+          Reset Default
+        </button>
+      </div>
+
+      <!-- Button Label Input -->
+      <div>
+        <label for="input-text" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          Button Text
+        </label>
+        <input id="input-text" type="text" value="☕ Support Aoi Roy on Ko-fi" oninput="updateButton()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition">
+      </div>
+
+      <!-- Color Pickers Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Gradient Start -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex items-center justify-between">
+          <div>
+            <label for="input-grad-start" class="block text-xs font-semibold text-slate-200">Gradient Start</label>
+            <span id="label-grad-start" class="text-[11px] font-mono text-slate-400 uppercase">#1a1a2e</span>
+          </div>
+          <input id="input-grad-start" type="color" value="#1a1a2e" oninput="updateButton()">
+        </div>
+
+        <!-- Gradient End -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex items-center justify-between">
+          <div>
+            <label for="input-grad-end" class="block text-xs font-semibold text-slate-200">Gradient End</label>
+            <span id="label-grad-end" class="text-[11px] font-mono text-slate-400 uppercase">#6a0dad</span>
+          </div>
+          <input id="input-grad-end" type="color" value="#6a0dad" oninput="updateButton()">
+        </div>
+
+        <!-- Border Color -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex items-center justify-between">
+          <div>
+            <label for="input-border-color" class="block text-xs font-semibold text-slate-200">Border Accent</label>
+            <span id="label-border-color" class="text-[11px] font-mono text-slate-400 uppercase">#ff2a5f</span>
+          </div>
+          <input id="input-border-color" type="color" value="#ff2a5f" oninput="updateButton()">
+        </div>
+
+        <!-- Text Color -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex items-center justify-between">
+          <div>
+            <label for="input-text-color" class="block text-xs font-semibold text-slate-200">Text Color</label>
+            <span id="label-text-color" class="text-[11px] font-mono text-slate-400 uppercase">#ffffff</span>
+          </div>
+          <input id="input-text-color" type="color" value="#ffffff" oninput="updateButton()">
+        </div>
+      </div>
+
+      <!-- Border Radius Slider -->
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label for="input-radius" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Corner Roundness
+          </label>
+          <span id="label-radius" class="text-xs font-mono text-purple-300 bg-purple-950/60 px-2 py-0.5 rounded-md border border-purple-500/30">30px (Pill)</span>
+        </div>
+        <input id="input-radius" type="range" min="4" max="36" value="30" oninput="updateButton()" class="w-full accent-purple-500 cursor-pointer">
+      </div>
+
+      <!-- Neon Glow Toggle -->
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between">
+        <div>
+          <span class="block text-sm font-semibold text-white">Ambient Neon Glow</span>
+          <span class="text-xs text-slate-400">Adds a soft colored shadow under the button</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input id="input-glow" type="checkbox" checked onchange="updateButton()" class="sr-only peer">
+          <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+        </label>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Hidden textarea for safe iframe clipboard copy -->
+  <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    let selectedVibe = 'Heartfelt Cover';
+
+    // Convert a 6-digit hex color (#6a0dad) into an rgba() string for the glow shadow
+    function hexToRgba(hex, alpha) { const cleanHex = hex.replace('#', '');
+      const r = parseInt(cleanHex.substring(0, 2), 16);
+      const g = parseInt(cleanHex.substring(2, 4), 16);
+      const b = parseInt(cleanHex.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // Update the live Ko-fi button styling
+    function updateButton() {
+      const textVal = document.getElementById('input-text').value.trim() || '☕ Support Aoi Roy on Ko-fi';
+      const gradStart = document.getElementById('input-grad-start').value;
+      const gradEnd = document.getElementById('input-grad-end').value;
+      const borderColor = document.getElementById('input-border-color').value;
+      const textColor = document.getElementById('input-text-color').value;
+      const radius = document.getElementById('input-radius').value;
+      const glowEnabled = document.getElementById('input-glow').checked;
+
+      // Update hex/value labels in the customizer panel
+      document.getElementById('label-grad-start').textContent = gradStart;
+      document.getElementById('label-grad-end').textContent = gradEnd;
+      document.getElementById('label-border-color').textContent = borderColor;
+      document.getElementById('label-text-color').textContent = textColor;
+      document.getElementById('label-radius').textContent = radius >= 26 ? `${radius}px (Pill)` : `${radius}px`;
+
+      // Calculate box-shadow string
+      const shadowCss = glowEnabled
+        ? `0 4px 15px ${hexToRgba(gradEnd, 0.45)}`
+        : 'none';
+
+      // Apply styles directly to the live preview button
+      const btn = document.getElementById('preview-button');
+      btn.textContent = textVal;
+      btn.style.background = `linear-gradient(135deg, ${gradStart}, ${gradEnd})`;
+      btn.style.color = textColor;
+      btn.style.borderRadius = `${radius}px`;
+      btn.style.border = `2px solid ${borderColor}`;
+      btn.style.boxShadow = shadowCss;
+    }
+
+    // Switch the preview stage between Night Stage (Dark) and Cozy Light Mode
+    function setPreviewTheme(mode) {
+      const stage = document.getElementById('preview-stage');
+      const card = document.getElementById('creator-card');
+      const badge = document.getElementById('stage-badge');
+      const toggleGroup = document.getElementById('theme-toggle-group');
+      const btnDark = document.getElementById('btn-dark-mode');
+      const btnLight = document.getElementById('btn-light-mode');
+      const avatarInner = document.getElementById('avatar-inner');
+      const cardTitle = document.getElementById('card-title');
+      const cardHandle = document.getElementById('card-handle');
+      const cardBio = document.getElementById('card-bio');
+      const spotlightBox = document.getElementById('spotlight-box');
+      const spotlightTag = document.getElementById('spotlight-tag');
+      const spotlightTitle = document.getElementById('spotlight-title');
+      const spotlightDesc = document.getElementById('spotlight-desc');
+      const cardDivider = document.getElementById('card-divider');
+      const cardHint = document.getElementById('card-hint');
+      const pills = [
+        document.getElementById('pill-yt'),
+        document.getElementById('pill-x'),
+        document.getElementById('pill-art')
+      ];
+
+      if (mode === 'light') {
+        stage.className = 'rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-100 via-indigo-50 to-rose-50 p-5 sm:p-8 transition-colors duration-300 shadow-2xl relative overflow-hidden';
+        card.className = 'max-w-md mx-auto rounded-2xl border border-sky-200/80 bg-white/95 p-6 sm:p-7 text-center shadow-lg transition-colors duration-300';
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/90 text-slate-700 border border-sky-200 shadow-xs';
+        toggleGroup.className = 'inline-flex rounded-xl p-1 bg-sky-200/70 border border-sky-300/70';
+        btnLight.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow transition cursor-pointer';
+        btnDark.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        avatarInner.className = 'w-full h-full rounded-full bg-sky-50 flex items-center justify-center text-3xl select-none';
+        cardTitle.className = 'text-xl font-extrabold text-slate-900 tracking-tight';
+        cardHandle.className = 'text-xs font-semibold text-purple-600 mt-0.5';
+        cardBio.className = 'text-sm text-slate-600 mt-3 leading-relaxed';
+        spotlightBox.className = 'rounded-xl bg-sky-50/90 border border-sky-200/80 p-3.5 mb-5 text-left transition-colors duration-300';
+        spotlightTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200';
+        spotlightTitle.className = 'text-xs font-bold text-slate-900';
+        spotlightDesc.className = 'text-[11px] text-slate-600 mt-0.5 leading-relaxed';
+        cardDivider.className = 'h-px w-full bg-sky-100 mb-5';
+        cardHint.className = 'text-[11px] text-slate-500 mt-4';
+        pills.forEach(p => {
+          p.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-50 text-slate-700 border border-sky-200 hover:border-purple-400 transition';
+        });
+      } else {
+        stage.className = 'rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-8 transition-colors duration-300 shadow-2xl relative overflow-hidden';
+        card.className = 'max-w-md mx-auto rounded-2xl border border-slate-800 bg-slate-950/90 p-6 sm:p-7 text-center shadow-xl transition-colors duration-300';
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700';
+        toggleGroup.className = 'inline-flex rounded-xl p-1 bg-slate-800 border border-slate-700';
+        btnDark.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 text-white shadow transition cursor-pointer';
+        btnLight.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer';
+        avatarInner.className = 'w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-3xl select-none';
+        cardTitle.className = 'text-xl font-extrabold text-white tracking-tight';
+        cardHandle.className = 'text-xs font-medium text-purple-400 mt-0.5';
+        cardBio.className = 'text-sm text-slate-300 mt-3 leading-relaxed';
+        spotlightBox.className = 'rounded-xl bg-slate-900/90 border border-slate-800/90 p-3.5 mb-5 text-left transition-colors duration-300';
+        spotlightTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-500/30';
+        spotlightTitle.className = 'text-xs font-bold text-white';
+        spotlightDesc.className = 'text-[11px] text-slate-400 mt-0.5 leading-relaxed';
+        cardDivider.className = 'h-px w-full bg-slate-800/90 mb-5';
+        cardHint.className = 'text-[11px] text-slate-400 mt-4';
+        pills.forEach(p => {
+          p.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-200 border border-slate-800 hover:border-purple-500/60 transition';
+        });
+      }
+    }
+
+    // Quick-apply themed presets inspired by Aoi Roy's characters & Blue Verse
+    function applyPreset(presetName) {
+      const presets = {
+        aoiSignature: {
+          text: '☕ Support Aoi Roy on Ko-fi',
+          gradStart: '#1a1a2e',
+          gradEnd: '#6a0dad',
+          borderColor: '#ff2a5f',
+          textColor: '#ffffff',
+          radius: 30,
+          glow: true,
+          theme: 'dark'
+        },
+        cozyBlueVerse: {
+          text: '☁️ Send Aoi a Warm Cup ☕',
+          gradStart: '#93c5fd',
+          gradEnd: '#c4b5fd',
+          borderColor: '#f9a8d4',
+          textColor: '#1e1b4b',
+          radius: 30,
+          glow: true,
+          theme: 'light'
+        },
+        memeViolet: {
+          text: '✨ Fuel Aoi’s Art & Memes ☕',
+          gradStart: '#3b0764',
+          gradEnd: '#a21caf',
+          borderColor: '#f43f5e',
+          textColor: '#ffffff',
+          radius: 30,
+          glow: true,
+          theme: 'dark'
+        },
+        apexGold: {
+          text: '🎸 Back APEX RIZZ BOYZ Lore',
+          gradStart: '#0f172a',
+          gradEnd: '#1e1b4b',
+          borderColor: '#f59e0b',
+          textColor: '#fef3c7',
+          radius: 14,
+          glow: true,
+          theme: 'dark'
+        }
+      };
+
+      const selected = presets[presetName];
+      if (!selected) return;
+
+      document.getElementById('input-text').value = selected.text;
+      document.getElementById('input-grad-start').value = selected.gradStart;
+      document.getElementById('input-grad-end').value = selected.gradEnd;
+      document.getElementById('input-border-color').value = selected.borderColor;
+      document.getElementById('input-text-color').value = selected.textColor;
+      document.getElementById('input-radius').value = selected.radius;
+      document.getElementById('input-glow').checked = selected.glow;
+
+      setPreviewTheme(selected.theme);
+      updateButton();
+    }
+
+    // Handle vibe pill selection for the Song Request box
+    function selectVibe(buttonEl, vibeName) {
+      selectedVibe = vibeName;
+      document.querySelectorAll('.vibe-pill').forEach(pill => {
+        pill.className = 'vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-600 transition cursor-pointer';
+      });
+      buttonEl.className = 'vibe-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-sm transition cursor-pointer';
+      updateRequestPreview();
+    }
+
+    // Build the formatted Song Request string and update the X intent URL
+    function updateRequestPreview() {
+      const songInput = document.getElementById('req-song-title').value.trim();
+      const noteInput = document.getElementById('req-note').value.trim();
+      const displaySong = songInput || '[Your Song]';
+
+      let message = `🎵 Song Request for @aoiroy_extreme: ${displaySong} • Vibe: ${selectedVibe}`;
+      if (noteInput) {
+        message += ` — "${noteInput}"`;
+      }
+      message += ' #BlueVerse';
+
+      document.getElementById('req-preview-text').textContent = message;
+      document.getElementById('req-tweet-link').href = `https://x.com/intent/tweet?text=${encodeURIComponent(message)}`;
+    }
+
+    // Copy the formatted Song Request safely inside iframe environments
+    function copySongRequest() {
+      const requestText = document.getElementById('req-preview-text').textContent;
+      const buffer = document.getElementById('clipboard-buffer');
+      buffer.value = requestText;
+      buffer.classList.remove('sr-only');
+      buffer.select();
+      buffer.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        const copyText = document.getElementById('req-copy-text');
+        const copyIcon = document.getElementById('req-copy-icon');
+        copyText.textContent = 'Request Copied!';
+        copyIcon.textContent = '💖';
+        setTimeout(() => {
+          copyText.textContent = 'Copy Request';
+          copyIcon.textContent = '📋';
+        }, 2000);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      } finally {
+        buffer.classList.add('sr-only');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateButton();
+      updateRequestPreview();
+    });
+  </script>
+</body>
+</html>
+```
+      
